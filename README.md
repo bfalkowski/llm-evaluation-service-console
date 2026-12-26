@@ -80,3 +80,7 @@ query/body parameters are only used as the auth-disabled local fallback.
 - Operations view backed by the service `/metrics` endpoint.
 
 Do not commit secrets, credentials, private URLs, or environment-specific config.
+
+## License
+
+[MIT](LICENSE)
