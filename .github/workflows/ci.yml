@@ -93,7 +93,13 @@ jobs:
           python -m pip install pip-audit
 
       - name: Audit Python dependencies
-        run: pip-audit --skip-editable --progress-spinner off
+        # GHSA-rr9w-vmjp-9cg9 (Pillow, 2026-12-22): ImageMath divide or modulo
+        # can crash the process. Every Pillow release up to 13.0.0 is affected
+        # and no fixed release exists yet. The console and its libraries do not
+        # call ImageMath. Remove this exception when a fixed Pillow is released.
+        run: >-
+          pip-audit --skip-editable --progress-spinner off
+          --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
       - name: Validate Dockerfile policy
         run: python scripts/validate_dockerfile_policy.py
