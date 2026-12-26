@@ -8,7 +8,9 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-  IMAGE_NAME: ghcr.io/${{ github.repository }}
+  # A fixed name: the Helm chart pulls this image, and the repository name on
+  # GitHub is now different.
+  IMAGE_NAME: ghcr.io/bfalkowski/llm-evaluation-console
 
 jobs:
   checks:
